@@ -1,0 +1,1 @@
+"""Deal source fetchers."""

@@ -1,0 +1,331 @@
+meta:
+  id: solo-saver
+  name: 小資族單人
+  description: 過濾買一送一、第2件才折、家庭餐與囤貨門檻，精選單人即可輕鬆入手的高CP值台灣連鎖優惠。
+  version: "1.0"
+
+scoring:
+  super_deal_threshold: 75
+  good_deal_threshold: 40
+  default_super_discount_max: 0.65
+
+solo_filter:
+  allow_storable_bogo: false
+  storable_bogo_patterns:
+    - "寄杯"
+    - "跨店取"
+    - "行動隨時取"
+    - "隨買跨店取"
+    - "分次領"
+  max_single_spend_twd:
+    convenience: 150
+    beverage: 85
+    fast_food: 220
+    supermarket_drugstore: 350
+    apparel: 990
+  exclude_rules:
+    - id: bogo
+      label: 買一送一／買多送多
+      patterns:
+        - "買[一1兩2二三3四4五5六6七7八8九9十\\d]+送[一1兩2二三3四4五5六6七7八8九9十\\d]+"
+        - "買大送[大小]"
+        - "第[二2][件杯支份盒包罐瓶碗](?:免費|0元)"
+        - "\\bbogo\\b"
+    - id: second_item
+      label: 第2件／多件才享優惠
+      patterns:
+        - "第\\s*[二2]\\s*[件杯支份盒包罐瓶碗]\\s*(?:只要|特價|優惠|下殺|半價|[\\d.]+\\s*折|\\d+\\s*元|加\\s*\\d+\\s*元|省\\s*\\d+)"
+        - "加\\s*\\d+\\s*元\\s*多\\s*[1一]\\s*[件杯支份]"
+        - "(?:任選|同品項|購買)?[2-9兩三四五]\\s*[件杯支份盒包罐瓶碗袋]\\s*(?:只要|特價|優惠|\\d+\\s*元|[\\d.]+\\s*折)"
+    - id: family_group_meal
+      label: 家庭餐／多人分享餐
+      patterns:
+        - "(?:家庭|分享|歡聚|派對|多人|雙人|兩人|2人|三人|3人|四人|4人)[餐桶組拼]"
+        - "全家(?:餐|桶|分享)"
+        - "(?:炸雞|烤雞|歡樂|分享)桶"
+        - "大(?:披薩|比薩)(?!.*(?:個人|獨享))"
+    - id: bulk_bundle
+      label: 大量囤貨／高消費門檻
+      patterns:
+        - "(?:整箱|箱購|量販箱|寄杯\\d{2,}杯|買\\d{2,}杯)"
+        - "(?:\\d{2,}|[5-9])入組"
+        - "滿[1-9]\\d{3,}元?(?:折|現折|送)"
+    - id: non_product_noise
+      label: 非單品直降活動（抽獎／問卷／辦卡）
+      patterns:
+        - "(?:信用卡首刷|首刷禮|開戶禮|填問卷|抽機票|抽iphone|lp點數\\s*\\+[1-5]\\b|line\\s*point\\s*\\+[1-5]\\b)"
+  solo_positive_signals:
+    - "單件"
+    - "單支"
+    - "單杯"
+    - "單份"
+    - "單點"
+    - "買一支就特價"
+    - "一杯只要"
+    - "個人餐"
+    - "獨享餐"
+    - "個人比薩"
+    - "個人披薩"
+    - "銅板價"
+    - "單品"
+    - "單買"
+
+categories:
+  - id: convenience
+    name: 超商
+    icon: "🏪"
+  - id: beverage
+    name: 手搖飲／咖啡
+    icon: "🧋"
+  - id: fast_food
+    name: 速食／平價餐飲
+    icon: "🍔"
+  - id: supermarket_drugstore
+    name: 超市／量販／藥妝
+    icon: "🛒"
+  - id: apparel
+    name: 服飾品牌
+    icon: "👕"
+
+brands:
+  # 超商
+  - name: 全家
+    category: convenience
+    aliases: ["FamilyMart", "Fami!ce", "Famice", "Let's Cafe"]
+    regex_override: "全家(?![餐桶人福])"
+  - name: "7-11"
+    category: convenience
+    aliases: ["7-11", "7-ELEVEN", "小七", "CITY CAFE", "思樂冰", "雪淋霜"]
+  - name: 萊爾富
+    category: convenience
+    aliases: ["萊爾富", "Hi-Life"]
+  - name: OK超商
+    category: convenience
+    aliases: ["OK超商", "OKmart", "OKCAFE"]
+
+  # 手搖飲／咖啡
+  - name: CoCo
+    category: beverage
+    aliases: ["CoCo", "CoCo都可", "都可"]
+  - name: 50嵐
+    category: beverage
+    aliases: ["50嵐"]
+  - name: 迷客夏
+    category: beverage
+    aliases: ["迷客夏", "Milksha"]
+  - name: 清心福全
+    category: beverage
+    aliases: ["清心福全", "清心"]
+  - name: 麻古茶坊
+    category: beverage
+    aliases: ["麻古茶坊", "麻古"]
+  - name: 五桐號
+    category: beverage
+    aliases: ["五桐號"]
+  - name: 得正
+    category: beverage
+    aliases: ["得正"]
+  - name: 龜記
+    category: beverage
+    aliases: ["龜記"]
+  - name: 珍煮丹
+    category: beverage
+    aliases: ["珍煮丹"]
+  - name: 可不可
+    category: beverage
+    aliases: ["可不可", "KEBUKE"]
+  - name: 星巴克
+    category: beverage
+    aliases: ["星巴克", "Starbucks"]
+  - name: 路易莎
+    category: beverage
+    aliases: ["路易莎", "Louisa"]
+  - name: cama café
+    category: beverage
+    aliases: ["cama café", "cama"]
+
+  # 速食／平價餐飲
+  - name: 麥當勞
+    category: fast_food
+    aliases: ["麥當勞", "McDonald"]
+  - name: 肯德基
+    category: fast_food
+    aliases: ["肯德基", "KFC"]
+  - name: 摩斯漢堡
+    category: fast_food
+    aliases: ["摩斯漢堡", "摩斯", "MOS"]
+  - name: 漢堡王
+    category: fast_food
+    aliases: ["漢堡王", "Burger King"]
+  - name: 必勝客
+    category: fast_food
+    aliases: ["必勝客", "Pizza Hut"]
+  - name: 拿坡里
+    category: fast_food
+    aliases: ["拿坡里"]
+  - name: 達美樂
+    category: fast_food
+    aliases: ["達美樂"]
+  - name: すき家
+    category: fast_food
+    aliases: ["すき家", "SUKIYA"]
+  - name: 吉野家
+    category: fast_food
+    aliases: ["吉野家"]
+  - name: 松屋
+    category: fast_food
+    aliases: ["松屋"]
+  - name: 八方雲集
+    category: fast_food
+    aliases: ["八方雲集"]
+  - name: 三商巧福
+    category: fast_food
+    aliases: ["三商巧福"]
+  - name: 頂呱呱
+    category: fast_food
+    aliases: ["頂呱呱"]
+
+  # 超市／量販／藥妝
+  - name: 全聯
+    category: supermarket_drugstore
+    aliases: ["全聯", "PX Mart", "大全聯"]
+  - name: 家樂福
+    category: supermarket_drugstore
+    aliases: ["家樂福", "Carrefour"]
+  - name: 大潤發
+    category: supermarket_drugstore
+    aliases: ["大潤發"]
+  - name: 美廉社
+    category: supermarket_drugstore
+    aliases: ["美廉社"]
+  - name: 屈臣氏
+    category: supermarket_drugstore
+    aliases: ["屈臣氏", "Watsons"]
+  - name: 康是美
+    category: supermarket_drugstore
+    aliases: ["康是美", "Cosmed"]
+  - name: 寶雅
+    category: supermarket_drugstore
+    aliases: ["寶雅", "POYA"]
+
+  # 服飾品牌
+  - name: UNIQLO
+    category: apparel
+    aliases: ["UNIQLO", "優衣庫"]
+  - name: GU
+    category: apparel
+    aliases: []
+    regex_override: "(?<![A-Za-z])GU(?![A-Za-z])"
+  - name: NET
+    category: apparel
+    aliases: []
+    regex_override: "(?<![A-Za-z])NET(?![A-Za-z])"
+  - name: 無印良品
+    category: apparel
+    aliases: ["無印良品", "MUJI"]
+  - name: lativ
+    category: apparel
+    aliases: ["lativ"]
+  - name: H&M
+    category: apparel
+    aliases: ["H&M"]
+  - name: ZARA
+    category: apparel
+    aliases: ["ZARA"]
+
+super_deal_benchmarks:
+  # 超商
+  - brand: 全家
+    item_label: 全家霜淇淋
+    keywords: ["霜淇淋", "Fami!ce", "Famice"]
+    regular_price: 49
+    super_price: 29
+  - brand: 全家
+    item_label: 全家咖啡
+    keywords: ["拿鐵", "美式", "Let's Cafe", "咖啡"]
+    regular_price: 55
+    super_price: 35
+  - brand: "7-11"
+    item_label: 7-11 霜淇淋／思樂冰
+    keywords: ["霜淇淋", "雪淋霜", "思樂冰"]
+    regular_price: 49
+    super_price: 29
+  - brand: "*"
+    category: convenience
+    item_label: 超商霜淇淋
+    keywords: ["霜淇淋"]
+    regular_price: 49
+    super_price: 29
+  - brand: "7-11"
+    item_label: CITY CAFE
+    keywords: ["拿鐵", "美式", "CITY CAFE", "咖啡"]
+    regular_price: 55
+    super_price: 35
+
+  # 手搖飲／咖啡
+  - brand: CoCo
+    item_label: CoCo 珍珠奶茶
+    keywords: ["珍珠奶茶", "珍奶", "奶茶三兄弟", "百香雙響炮"]
+    regular_price: 60
+    super_price: 39
+  - brand: "*"
+    category: beverage
+    item_label: 手搖珍奶／鮮奶茶
+    keywords: ["珍珠奶茶", "珍奶", "鮮奶茶", "拿鐵"]
+    regular_price: 65
+    super_price: 42
+  - brand: "*"
+    category: beverage
+    item_label: 手搖純茶
+    keywords: ["紅茶", "綠茶", "青茶", "烏龍", "金萱"]
+    regular_price: 40
+    super_price: 25
+
+  # 速食／平價餐飲
+  - brand: 麥當勞
+    item_label: 麥當勞單人單點／小點
+    keywords: ["大薯", "薯條", "雞塊", "漢堡", "勁辣雞腿堡", "大麥克"]
+    regular_price: 69
+    super_price: 45
+  - brand: 肯德基
+    item_label: 肯德基蛋撻
+    keywords: ["蛋撻", "原味蛋撻"]
+    regular_price: 47
+    super_price: 35
+  - brand: 肯德基
+    item_label: 肯德基個人餐／獨享餐
+    keywords: ["獨享餐", "個人餐", "咔啦雞腿堡"]
+    regular_price: 149
+    super_price: 99
+  - brand: 必勝客
+    item_label: 必勝客個人比薩
+    keywords: ["個人比薩", "個人披薩", "獨享比薩"]
+    regular_price: 115
+    super_price: 79
+
+  # 服飾品牌
+  - brand: UNIQLO
+    item_label: UNIQLO 上衣／發熱衣／UT
+    keywords: ["UT", "T恤", "發熱衣", "HEATTECH", "AIRism", "上衣", "背心", "感謝祭", "限定價", "限定價格"]
+    regular_price: 590
+    super_price: 290
+  - brand: UNIQLO
+    item_label: UNIQLO 褲裝／外套／針織
+    keywords: ["寬褲", "牛仔褲", "外套", "羽絨", "針織", "襯衫", "毛衣"]
+    regular_price: 1290
+    super_price: 590
+  - brand: GU
+    item_label: GU 單品特價
+    keywords: ["T恤", "上衣", "褲", "外套", "特價", "限定價"]
+    regular_price: 590
+    super_price: 290
+  - brand: NET
+    item_label: NET 紅標／單品特價
+    keywords: ["紅標", "特價", "出清", "單件"]
+    regular_price: 599
+    super_price: 299
+  - brand: 無印良品
+    item_label: MUJI 服飾／日用特價
+    keywords: ["特價", "良質", "服飾", "T恤", "帆布鞋", "降價"]
+    regular_price: 690
+    super_price: 390

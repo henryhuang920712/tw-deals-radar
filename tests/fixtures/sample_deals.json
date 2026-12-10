@@ -1,0 +1,101 @@
+[
+  {
+    "id": "fix-1",
+    "source": "google_news",
+    "source_name": "NOWnews今日新聞",
+    "title": "全家咖啡牛乳霜淇淋回歸！29元買一支就特價　奶蓋雪糕都買一送一 - NOWnews今日新聞",
+    "url": "https://news.google.com/rss/articles/example-familymart-icecream",
+    "published_at": "2026-12-05T14:42:43+08:00",
+    "community_score": 0
+  },
+  {
+    "id": "fix-2",
+    "source": "google_news",
+    "source_name": "ETtoday旅遊雲",
+    "title": "手搖飲12月優惠整理　CoCo珍奶39元、麻古金萱茶買1送1 - ETtoday旅遊雲",
+    "url": "https://news.google.com/rss/articles/example-coco-39",
+    "published_at": "2026-12-05T11:00:00+08:00",
+    "community_score": 0
+  },
+  {
+    "id": "fix-3",
+    "source": "google_news",
+    "source_name": "食尚玩家",
+    "title": "４大超商週末優惠！咖啡買12送12、霜淇淋第２支６元，寶可夢新卡牌開賣 - 食尚玩家",
+    "url": "https://news.google.com/rss/articles/example-bogo-second",
+    "published_at": "2026-12-04T13:49:00+08:00",
+    "community_score": 0
+  },
+  {
+    "id": "fix-4",
+    "source": "google_news",
+    "source_name": "NOWnews今日新聞",
+    "title": "超商買一送一！全家巧克力雪糕20元、泡麵半價　衛生紙259→88元 - NOWnews今日新聞",
+    "url": "https://news.google.com/rss/articles/example-familymart-multi",
+    "published_at": "2026-12-09T14:38:37+08:00",
+    "community_score": 0
+  },
+  {
+    "id": "fix-5",
+    "source": "ptt_lifeismoney",
+    "source_name": "PTT 省錢版",
+    "title": "[情報] 肯德基 8塊雞全家餐桶餐特價399元",
+    "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1796800001.A.111.html",
+    "published_at": "2026-12-09T18:00:00+08:00",
+    "community_score": 25
+  },
+  {
+    "id": "fix-6",
+    "source": "ptt_lifeismoney",
+    "source_name": "PTT 省錢版",
+    "title": "[情報] 必勝客 個人比薩單點特價79元",
+    "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1796800002.A.222.html",
+    "published_at": "2026-12-09T19:00:00+08:00",
+    "community_score": 100
+  },
+  {
+    "id": "fix-7",
+    "source": "ptt_lifeismoney",
+    "source_name": "PTT 省錢版",
+    "title": "[情報] 必勝客 大比薩買大送大優惠",
+    "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1796800003.A.333.html",
+    "published_at": "2026-12-09T19:30:00+08:00",
+    "community_score": 15
+  },
+  {
+    "id": "fix-8",
+    "source": "ptt_lifeismoney",
+    "source_name": "PTT 省錢版",
+    "title": "[情報] UNIQLO 感謝祭 HEATTECH 發熱衣 單件限定價290元",
+    "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1796800004.A.444.html",
+    "published_at": "2026-12-10T09:00:00+08:00",
+    "community_score": 45
+  },
+  {
+    "id": "fix-9",
+    "source": "ptt_lifeismoney",
+    "source_name": "PTT 省錢版",
+    "title": "[情報] NET 紅標商品單件5折出清",
+    "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1796800005.A.555.html",
+    "published_at": "2026-12-10T10:00:00+08:00",
+    "community_score": 32
+  },
+  {
+    "id": "fix-10",
+    "source": "ptt_lifeismoney",
+    "source_name": "PTT 省錢版",
+    "title": "[情報] 50嵐 新品上市 7-11同步登場",
+    "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1796800006.A.666.html",
+    "published_at": "2026-12-10T10:30:00+08:00",
+    "community_score": 5
+  },
+  {
+    "id": "fix-xss",
+    "source": "google_news",
+    "source_name": "Untrusted",
+    "title": "全家 霜淇淋 29元 <img src=x onerror=alert(1)>",
+    "url": "javascript:alert(1)",
+    "published_at": "2026-12-10T11:00:00+08:00",
+    "community_score": 0
+  }
+]

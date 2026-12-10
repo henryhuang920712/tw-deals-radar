@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <!-- TODO(security): GitHub Pages does not allow custom HTTP response headers (X-Frame-Options, frame-ancestors, X-Content-Type-Options); configure them at the host/CDN layer if deployed elsewhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>小資族單人優惠雷達｜台灣連鎖限時特價精選</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <p class="eyebrow">TAIWAN SOLO DEALS RADAR</p>
+        <h1>小資族單人優惠雷達</h1>
+        <p class="subtitle">
+          套用模板：<strong id="template-name">小資族單人</strong>
+          <span class="mode-badge" id="analysis-mode-badge">讀取中</span>
+          <span class="updated-at" id="updated-at"></span>
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="open-template-btn" class="btn-secondary">
+          📋 模板規則與基準價
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="kpi-grid" aria-label="優惠統計摘要">
+      <article class="kpi-card kpi-super">
+        <p class="kpi-label">🔥 超值必衝</p>
+        <p class="kpi-value" id="kpi-super">—</p>
+      </article>
+      <article class="kpi-card kpi-good">
+        <p class="kpi-label">✅ 單人可用優惠</p>
+        <p class="kpi-value" id="kpi-good">—</p>
+      </article>
+      <article class="kpi-card kpi-filtered">
+        <p class="kpi-label">🚫 已濾除非單人</p>
+        <p class="kpi-value" id="kpi-filtered">—</p>
+      </article>
+      <article class="kpi-card kpi-raw">
+        <p class="kpi-label">📡 掃描原始情報</p>
+        <p class="kpi-value" id="kpi-raw">—</p>
+      </article>
+    </section>
+
+    <section class="controls-panel" aria-label="篩選與檢視切換">
+      <div class="view-tabs" role="group" aria-label="資料視圖切換">
+        <button type="button" id="tab-solo" class="tab-btn is-active" aria-pressed="true">
+          🎯 單人精選優惠
+        </button>
+        <button type="button" id="tab-filtered" class="tab-btn" aria-pressed="false">
+          🚫 已濾除清單（防誤殺檢視）
+        </button>
+      </div>
+
+      <div class="filter-row">
+        <div id="category-pills" class="pill-group" role="group" aria-label="品類篩選"></div>
+      </div>
+
+      <div class="toolbar-row">
+        <label class="search-wrap">
+          <span class="visually-hidden">搜尋品牌或商品</span>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="搜尋品牌或商品，例如：霜淇淋、CoCo、UNIQLO..."
+            autocomplete="off"
+          >
+        </label>
+
+        <div id="budget-pills" class="pill-group" role="group" aria-label="單筆預算上限">
+          <button type="button" class="pill-btn is-active" data-budget="all" aria-pressed="true">不限預算</button>
+          <button type="button" class="pill-btn" data-budget="50" aria-pressed="false">≤ 50元銅板</button>
+          <button type="button" class="pill-btn" data-budget="100" aria-pressed="false">≤ 100元</button>
+          <button type="button" class="pill-btn" data-budget="300" aria-pressed="false">≤ 300元</button>
+        </div>
+
+        <label class="sort-wrap">
+          <span class="sort-label">排序</span>
+          <select id="sort-select">
+            <option value="score">CP 值最高</option>
+            <option value="latest">最新發布</option>
+            <option value="price_asc">價格低到高</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+      正在載入最新小資單人優惠資料…
+    </div>
+
+    <section id="super-section" class="deals-section" aria-labelledby="super-heading">
+      <div class="section-head">
+        <h2 id="super-heading">🔥 超值必衝精選</h2>
+        <p class="section-desc">命中基準好價（如全家霜淇淋 ≤ 29元、CoCo珍奶 ≤ 39元、UNIQLO單品 ≤ 290元）或深度單件下殺</p>
+      </div>
+      <div id="super-grid" class="card-grid"></div>
+    </section>
+
+    <section id="good-section" class="deals-section" aria-labelledby="good-heading">
+      <div class="section-head">
+        <h2 id="good-heading">✅ 其他單人可用優惠</h2>
+        <p class="section-desc">已排除買一送一、第2件才折與家庭餐的單人友善特價</p>
+      </div>
+      <div id="good-grid" class="card-grid"></div>
+    </section>
+
+    <section id="filtered-section" class="deals-section" aria-labelledby="filtered-heading" hidden>
+      <div class="section-head">
+        <h2 id="filtered-heading">🚫 已被「小資族單人」模板濾除的優惠</h2>
+        <p class="section-desc">透明檢視被擋下的買一送一、第2件優惠與多人餐，確認單人優惠未被誤殺</p>
+      </div>
+      <div id="filtered-grid" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>資料來源：Google 新聞繁中聚合情報與 PTT Lifeismoney 省錢版。每日由 GitHub Actions 自動更新，僅供參考，實際價格以門市公告為準。</p>
+    </div>
+  </footer>
+
+  <dialog id="template-dialog" closedby="any" aria-labelledby="template-dialog-title">
+    <div class="dialog-header">
+      <h1 id="template-dialog-title">小資族單人模板規則與基準價表</h1>
+      <form method="dialog">
+        <button type="submit" class="btn-icon" aria-label="關閉規則視窗">✕</button>
+      </form>
+    </div>
+    <div class="dialog-body" id="template-dialog-body"></div>
+    <div class="dialog-footer">
+      <form method="dialog">
+        <button type="submit" class="btn-primary" autofocus>關閉</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
